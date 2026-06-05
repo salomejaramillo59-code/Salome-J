@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#B89A6A;--gold-lt:#E8D9C0;--gold-dk:#8A7250;
+  --bg:#FAFAF8;--bg2:#F3F1EC;--text:#1C1B18;--text2:#6B6860;
+  --line:rgba(184,154,106,0.2);--radius:3px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.7}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  height:60px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 3rem;
+  background:rgba(250,250,248,0.94);backdrop-filter:blur(14px);
+  border-bottom:0.5px solid var(--line);
+}
+.nav-brand{
+  font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:400;
+  color:var(--text);letter-spacing:0.02em;text-decoration:none;
+  display:flex;align-items:center;gap:10px;
+}
+.logo-circle{
+  width:34px;height:34px;border-radius:50%;
+  border:1.5px solid var(--gold);background:var(--gold-lt);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-size:14px;font-weight:500;color:var(--gold-dk);
+  flex-shrink:0;
+}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:12px;letter-spacing:0.09em;text-transform:uppercase;font-weight:300;color:var(--text2);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+
+/* ── LAYOUT ── */
+.page{padding-top:60px}
+.wrap{max-width:940px;margin:0 auto;padding:0 3rem}
+
+/* ── HERO ── */
+.hero{
+  min-height:88vh;display:flex;align-items:center;
+  border-bottom:0.5px solid var(--line);
+}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;padding:5rem 0}
+.hero-left{}
+.eyebrow{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem;opacity:0;animation:up .6s .2s forwards}
+.hero-h1{font-family:'Cormorant Garamond',serif;font-size:clamp(40px,5.5vw,60px);font-weight:300;line-height:1.08;letter-spacing:-0.01em;margin-bottom:1.4rem;opacity:0;animation:up .6s .35s forwards}
+.hero-h1 em{font-style:italic;color:var(--gold-dk)}
+.hero-p{font-size:15px;font-weight:300;color:var(--text2);max-width:360px;margin-bottom:2rem;opacity:0;animation:up .6s .5s forwards}
+.hero-btns{display:flex;gap:.75rem;opacity:0;animation:up .6s .62s forwards}
+.hero-right{display:flex;flex-direction:column;gap:1px;border:0.5px solid var(--line);border-radius:var(--radius);overflow:hidden;opacity:0;animation:up .7s .5s forwards}
+.hero-stat{background:var(--bg2);padding:1.4rem 1.6rem}
+.hero-stat:not(:last-child){border-bottom:0.5px solid var(--line)}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:300;color:var(--gold-dk);line-height:1}
+.stat-l{font-size:12px;font-weight:300;color:var(--text2);margin-top:3px;letter-spacing:0.03em}
+
+/* ── BTNS ── */
+.btn{display:inline-block;padding:10px 26px;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;border-radius:var(--radius);transition:all .2s;cursor:pointer;border:none;font-family:'DM Sans',sans-serif}
+.btn-primary{background:var(--gold);color:#fff}
+.btn-primary:hover{background:var(--gold-dk)}
+.btn-outline{background:transparent;color:var(--gold);border:0.5px solid var(--gold)}
+.btn-outline:hover{background:var(--gold-lt)}
+
+/* ── SECTION HEADER ── */
+.sec{padding:5.5rem 0;border-bottom:0.5px solid var(--line)}
+.sec:last-of-type{border-bottom:none}
+.sec-head{display:grid;grid-template-columns:200px 1fr;gap:3rem;margin-bottom:3rem;align-items:start}
+.sec-label{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);padding-top:6px}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.5vw,38px);font-weight:300;color:var(--text);line-height:1.15;margin-bottom:.6rem}
+.sec-desc{font-size:14px;font-weight:300;color:var(--text2);max-width:500px;line-height:1.7}
+.sec-body{padding-left:calc(200px + 3rem)}
+
+/* ── SERVICIOS TABLE ── */
+.svc-table{width:100%;border-collapse:collapse}
+.svc-table tr{border-bottom:0.5px solid var(--line)}
+.svc-table tr:last-child{border-bottom:none}
+.svc-table td{padding:1.25rem 0;vertical-align:top}
+.svc-table td:first-child{width:36px;padding-right:1rem}
+.svc-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:9px;flex-shrink:0}
+.svc-name{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:400;color:var(--text);margin-bottom:3px}
+.svc-txt{font-size:13px;font-weight:300;color:var(--text2);line-height:1.6}
+.svc-tag{font-size:11px;letter-spacing:.07em;color:var(--gold);text-transform:uppercase}
+
+/* ── PROCESO ── */
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:0;border:0.5px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.step{padding:1.75rem;border-bottom:0.5px solid var(--line);border-right:0.5px solid var(--line)}
+.step:nth-child(even){border-right:none}
+.step:nth-last-child(-n+2){border-bottom:none}
+.step-n{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
+.step-t{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;color:var(--text);margin-bottom:.4rem}
+.step-d{font-size:13px;font-weight:300;color:var(--text2);line-height:1.6}
+
+/* ── CONTACTO ── */
+.contact-block{background:var(--text);border-radius:var(--radius);overflow:hidden;margin-top:3rem}
+.contact-top{padding:3rem 3rem 2rem;border-bottom:0.5px solid rgba(255,255,255,0.08)}
+.contact-top .sec-title{color:var(--bg)}
+.contact-top .sec-desc{color:rgba(250,250,248,.5)}
+.contact-top .eyebrow{opacity:1;animation:none}
+.contact-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.c-card{padding:1.75rem 2rem;text-decoration:none;transition:background .2s;display:block}
+.c-card:not(:last-child){border-right:0.5px solid rgba(255,255,255,0.07)}
+.c-card:hover{background:rgba(255,255,255,.04)}
+.c-type{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
+.c-val{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:300;color:rgba(250,250,248,.88);word-break:break-all;margin-bottom:.3rem}
+.c-hint{font-size:12px;color:rgba(250,250,248,.3)}
+
+/* ── FOOTER ── */
+footer{text-align:center;padding:2rem;font-size:12px;color:var(--text2);letter-spacing:.04em;border-top:0.5px solid var(--line)}
+
+/* ── REVEAL ── */
+.r{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.r.on{opacity:1;transform:none}
+
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#inicio" class="nav-brand">
+    <div class="logo-circle">SJ</div>
+    Salomé Jaramillo
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<div class="page">
+
+  <!-- HERO -->
+  <section id="inicio">
+    <div class="wrap">
+      <div class="hero-inner">
+        <div class="hero-left">
+          <p class="eyebrow">Contadora pública · Medellín</p>
+          <h1 class="hero-h1">Claridad<br>financiera para<br>tu <em>empresa</em></h1>
+          <p class="hero-p">Gestión contable profesional, puntual y personalizada. Tu tranquilidad fiscal es mi prioridad.</p>
+          <div class="hero-btns">
+            <a href="tel:+573024119343" class="btn btn-primary">Llamar ahora</a>
+            <a href="#servicios" class="btn btn-outline">Ver servicios</a>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="hero-stat">
+            <div class="stat-n">100%</div>
+            <div class="stat-l">Cumplimiento ante la DIAN</div>
+          </div>
+          <div class="hero-stat">
+            <div class="stat-n">Cero</div>
+            <div class="stat-l">Sanciones o moras por fechas</div>
+          </div>
+          <div class="hero-stat">
+            <div class="stat-n">1ª</div>
+            <div class="stat-l">Consulta gratuita y sin compromiso</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <div class="wrap">
+    <section id="servicios" class="sec">
+      <div class="sec-head r">
+        <p class="sec-label">Servicios</p>
+        <div>
+          <h2 class="sec-title">¿Qué puedo hacer<br>por tu empresa?</h2>
+          <p class="sec-desc">Soluciones contables integrales para personas naturales, pymes y emprendedores.</p>
+        </div>
+      </div>
+      <div class="sec-body r">
+        <table class="svc-table">
+          <tr>
+            <td><div class="svc-dot"></div></td>
+            <td>
+              <p class="svc-name">Contabilidad general</p>
+              <p class="svc-txt">Registro, clasificación y análisis de todas las transacciones de tu empresa mes a mes.</p>
+            </td>
+            <td style="text-align:right;padding-left:1rem"><span class="svc-tag">Mensual</span></td>
+          </tr>
+          <tr>
+            <td><div class="svc-dot"></div></td>
+            <td>
+              <p class="svc-name">Declaración de impuestos</p>
+              <p class="svc-txt">Preparación y presentación de IVA, renta y retención en la fuente ante la DIAN.</p>
+            </td>
+            <td style="text-align:right;padding-left:1rem"><span class="svc-tag">DIAN</span></td>
+          </tr>
+          <tr>
+            <td><div class="svc-dot"></div></td>
+            <td>
+              <p class="svc-name">Nómina y seguridad social</p>
+              <p class="svc-txt">Liquidación de nómina, aportes parafiscales y prestaciones sociales según la ley colombiana.</p>
+            </td>
+            <td style="text-align:right;padding-left:1rem"><span class="svc-tag">Nómina</span></td>
+          </tr>
+          <tr>
+            <td><div class="svc-dot"></div></td>
+            <td>
+              <p class="svc-name">Estados financieros</p>
+              <p class="svc-txt">Balance general, estado de resultados y flujo de caja para tomar decisiones con claridad.</p>
+            </td>
+            <td style="text-align:right;padding-left:1rem"><span class="svc-tag">Informes</span></td>
+          </tr>
+          <tr>
+            <td><div class="svc-dot"></div></td>
+            <td>
+              <p class="svc-name">Asesoría tributaria</p>
+              <p class="svc-txt">Planeación fiscal para reducir la carga tributaria dentro del marco legal vigente.</p>
+            </td>
+            <td style="text-align:right;padding-left:1rem"><span class="svc-tag">Asesoría</span></td>
+          </tr>
+          <tr>
+            <td><div class="svc-dot"></div></td>
+            <td>
+              <p class="svc-name">Revisión y auditoría</p>
+              <p class="svc-txt">Verificación de integridad contable, detección de errores y recomendaciones de mejora.</p>
+            </td>
+            <td style="text-align:right;padding-left:1rem"><span class="svc-tag">Auditoría</span></td>
+          </tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- PROCESO -->
+    <section id="proceso" class="sec">
+      <div class="sec-head r">
+        <p class="sec-label">Proceso</p>
+        <div>
+          <h2 class="sec-title">¿Cómo trabajamos<br>juntos?</h2>
+          <p class="sec-desc">Cuatro pasos simples para comenzar a tener orden y control en tus finanzas.</p>
+        </div>
+      </div>
+      <div class="sec-body r">
+        <div class="steps">
+          <div class="step">
+            <p class="step-n">Paso 01</p>
+            <p class="step-t">Consulta inicial</p>
+            <p class="step-d">Hablamos sobre tu empresa y necesidades contables sin ningún costo.</p>
+          </div>
+          <div class="step">
+            <p class="step-n">Paso 02</p>
+            <p class="step-t">Diagnóstico</p>
+            <p class="step-d">Reviso tu situación actual y propongo el plan de trabajo más adecuado.</p>
+          </div>
+          <div class="step">
+            <p class="step-n">Paso 03</p>
+            <p class="step-t">Ejecución continua</p>
+            <p class="step-d">Gestión mensual de contabilidad, nómina e impuestos con reportes periódicos.</p>
+          </div>
+          <div class="step">
+            <p class="step-n">Paso 04</p>
+            <p class="step-t">Seguimiento</p>
+            <p class="step-d">Revisamos resultados y ajustamos la estrategia según el crecimiento de tu empresa.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- CONTACTO -->
+  <div id="contacto" class="wrap" style="padding-bottom:5rem">
+    <div class="sec-head r" style="border-top:0.5px solid var(--line);padding-top:5.5rem">
+      <p class="sec-label">Contacto</p>
+      <div>
+        <h2 class="sec-title">Hablemos hoy</h2>
+        <p class="sec-desc">La primera consulta es gratuita. Escríbeme o llámame cuando quieras.</p>
+      </div>
+    </div>
+    <div class="r">
+      <div class="contact-block">
+        <div class="contact-cards">
+          <a href="tel:+573024119343" class="c-card">
+            <p class="c-type">Teléfono · WhatsApp</p>
+            <p class="c-val">302 411 9343</p>
+            <p class="c-hint">Toca para llamar</p>
+          </a>
+          <a href="mailto:salomejaramillo59@gmail.com" class="c-card">
+            <p class="c-type">Correo electrónico</p>
+            <p class="c-val">salomejaramillo59@gmail.com</p>
+            <p class="c-hint">Toca para escribir</p>
+          </a>
+          <div class="c-card" style="cursor:default">
+            <p class="c-type">Ubicación</p>
+            <p class="c-val">Medellín, Colombia</p>
+            <p class="c-hint">Presencial y remoto</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>© 2025 Salomé Jaramillo · Contadora Pública · Todos los derechos reservados</footer>
+
+<script>
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.r').forEach(el=>obs.observe(el));
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();
+  const t=document.getElementById(a.getAttribute('href').slice(1));
+  if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
+}));
+</script>
+</body>
+</html>
